@@ -1,0 +1,12 @@
+# Build artifacts
+*.zip
+
+# Playwright MCP session files
+.playwright-mcp/
+
+# Store / marketing screenshots captured during sessions
+arisnap-store-page.png
+
+# OS
+.DS_Store
+Thumbs.db

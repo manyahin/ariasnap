@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      width: 360px;
+      padding: 20px;
+      margin: 0;
+      background: #1e1e1e;
+      color: #d4d4d4;
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: #9cdcfe;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    button {
+      width: 100%;
+      padding: 11px;
+      background: #0e639c;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: system-ui, sans-serif;
+      font-weight: 500;
+    }
+    button:hover { background: #1177bb; }
+    button:disabled { background: #444; cursor: default; }
+    #status {
+      font-family: monospace;
+      font-size: 11px;
+      color: #4ec9b0;
+      min-height: 16px;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    #status.visible { opacity: 1; }
+    #status.error { color: #f48771; }
+  </style>
+</head>
+<body>
+  <h2>AriaSnap</h2>
+  <button id="copy">Copy to Clipboard</button>
+  <div id="status"></div>
+  <script src="snapshot.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
