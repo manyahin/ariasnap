@@ -43,10 +43,35 @@
     }
     #status.visible { opacity: 1; }
     #status.error { color: #f48771; }
+    .modes {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 12px;
+      padding: 3px;
+      background: #2a2a2a;
+      border-radius: 6px;
+    }
+    .modes label {
+      flex: 1;
+      text-align: center;
+      padding: 6px 0;
+      font-size: 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #9d9d9d;
+    }
+    .modes input { display: none; }
+    .modes label:has(input:checked) { background: #3c3c3c; color: #fff; }
+    .hint { font-size: 11px; color: #858585; margin: -4px 0 12px; }
   </style>
 </head>
 <body>
   <h2>AriaSnap</h2>
+  <div class="modes">
+    <label title="YAML with [ref] ids, as Playwright MCP shows pages to AI agents"><input type="radio" name="mode" value="ai" checked>AI agent</label>
+    <label title="Clean YAML for expect(locator).toMatchAriaSnapshot()"><input type="radio" name="mode" value="expect">Test assertion</label>
+  </div>
+  <div class="hint" id="hint"></div>
   <button id="copy">Copy to Clipboard</button>
   <div id="status"></div>
   <script src="snapshot.js"></script>

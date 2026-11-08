@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "AriaSnap",
-  "version": "1.0.0",
-  "description": "Copy any page as a Playwright-style accessibility snapshot",
+  "name": "AriaSnap - Copy Page as Accessibility Tree for ChatGPT, Claude & AI Agents",
+  "version": "1.1.0",
+  "description": "Copy any page as a Playwright ARIA snapshot (YAML) for toMatchAriaSnapshot tests, getByRole locators and LLM context. 100% local.",
   "permissions": ["scripting", "activeTab"],
   "icons": {
     "16": "icons/icon-16.png",

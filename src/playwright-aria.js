@@ -1671,9 +1671,10 @@ function ariaNodeToJson(node) {
 }
 
 window.__ariaSnap = function(opts) {
-  const { format = 'yaml', maxDepth } = opts || {};
+  const { format = 'yaml', maxDepth, mode = 'ai' } = opts || {};
   lastRef = 0; // reset ref counter for fresh snapshots
-  const publicOptions = { mode: 'ai' };
+  // 'expect' drops [ref]/[cursor], which toMatchAriaSnapshot templates reject
+  const publicOptions = { mode: mode === 'expect' ? 'expect' : 'ai' };
   if (maxDepth) publicOptions.depth = maxDepth;
   const snapshot = generateAriaTree(document.body, publicOptions);
 

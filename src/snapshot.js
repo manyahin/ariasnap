@@ -1,5 +1,5 @@
 async function captureSnapshot(tabId, opts = {}) {
-  const { maxDepth, format = 'yaml' } = opts;
+  const { maxDepth, format = 'yaml', mode = 'ai' } = opts;
 
   // Step 1: inject Playwright's aria engine into the page
   await chrome.scripting.executeScript({
@@ -12,7 +12,7 @@ async function captureSnapshot(tabId, opts = {}) {
   const [{ result }] = await chrome.scripting.executeScript({
     target: { tabId },
     func: (snapshotOpts) => window.__ariaSnap(snapshotOpts),
-    args: [{ format, maxDepth }],
+    args: [{ format, maxDepth, mode }],
     world: 'MAIN',
   });
 
